@@ -12,7 +12,7 @@ npm.version         11
 npm.rootname        @openai/codex
 
 name                openai-codex
-version             0.170.0
+version             0.172.0
 revision            0
 distname            codex-${version}
 
@@ -25,6 +25,6 @@ long_description    Codex CLI is a coding agent from OpenAI that runs locally on
 
 homepage            https://github.com/openai/codex 
 
-checksums           rmd160  3eeb62326d0004d7490ce42c1c640391e4e8a2f2 \
-                    sha256  d050bdcc0015ed5680c84e227e4aeca17fbfdd5ef1a3401f46bd73deaf983720 \
-                    size    4992
+checksums           rmd160  e9fabdd7261c12f2f62bca384c3526fa9926a574 \
+                    sha256  40777b4155e19f2625bc39a74a94d7d24f84efe006dbdcc4a83fab25de8d7e79 \
+                    size    4896
