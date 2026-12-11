@@ -17,7 +17,7 @@ subport MacPass-devel {
     # Development snapshot from upstream master, including Touch ID unlock.
     github.setup    MacPass MacPass 98cc411ac524bbb6f171775e06ca55c9e577f4cc
     version         20261029.git98cc411
-    revision        0
+    revision        1
     conflicts       MacPass
 }
 
@@ -126,6 +126,20 @@ if {${subport} eq ${name}} {
     xcode.destroot.settings CODE_SIGNING_ALLOWED=NO \
                             PRODUCT_BUNDLE_IDENTIFIER=${macpass_devel_bundle_id} \
                             FRAMEWORK_SEARCH_PATHS=${frameworks_dir}
+    deactivate.asroot yes
+    post-deactivate {
+        # Local signing adds these files after MacPorts registers the app.
+        set app [file join ${applications_dir} MacPass.app]
+        set contents [file join ${app} Contents]
+        set signature [file join ${contents} _CodeSignature]
+        file delete -- [file join ${signature} CodeResources] [file join ${contents} embedded.provisionprofile]
+        foreach directory [list ${signature} ${contents} ${app}] {
+            if {[file isdirectory ${directory}] && [dirempty ${directory}]} {
+                file delete -- ${directory}
+            }
+        }
+    }
+
     if {${macpass_devel_identity} ne "" && ${macpass_devel_team_id} ne ""} {
         # Run as root to install the bundle after signing it in the GUI user's session.
         activate.asroot yes
