@@ -15,9 +15,9 @@ if {${subport} eq ${name}} {
 
 subport MacPass-devel {
     # Development snapshot from upstream master, including Touch ID unlock.
-    github.setup    MacPass MacPass 402f1d76c688ed244a7a94e87f6fa82bc8ffe781
-    version         20260923.git402f1d7
-    revision        3
+    github.setup    MacPass MacPass 98cc411ac524bbb6f171775e06ca55c9e577f4cc
+    version         20261029.git98cc411
+    revision        0
     conflicts       MacPass
 }
 
@@ -55,9 +55,9 @@ if {${subport} eq ${name}} {
                     size    11046695
 } else {
     checksums       ${github.version}.tar.gz \
-                    rmd160  27ef91599b1bcb9a29038d815c43be564ad86dd9 \
-                    sha256  6eca00aeceb411cac4a79fca039b7c5069b36ed0e598c9869b0c52960c80a13f \
-                    size    11064942
+                    rmd160  8b2fc722bee8b9e985a0ecad0960cb5040cfc442 \
+                    sha256  db1838bed7d71d3008e393f1a2be9b18a44bb4ca8081f5bcf1606256fe9b9bac \
+                    size    11065236
 }
 
 checksums-append    ${ddhotkey_hash}.tar.gz \
@@ -85,7 +85,7 @@ post-patch {
         set build_number [exec /bin/sh ${worksrcpath}/get_commit_number.sh]0
     } else {
         # Source archives have no Git metadata for upstream's build number script.
-        set build_number 202609230
+        set build_number 202610290
     }
     reinplace "s|\$\{git_count\}0|${build_number}|" ${worksrcpath}/MacPass.xcodeproj/project.pbxproj
 }
